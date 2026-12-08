@@ -117,9 +117,83 @@ body {
   border:1px solid rgba(72,71,69,0.08);
   color:var(--text)
 }
+.hero .btn.ghost{
+  background:rgba(231,223,210,0.82);
+  border-color:rgba(72,71,69,0.2)
+}
+.btn.faq-home-link{
+  background:#e7dfd2;
+  border:1px solid rgba(72,71,69,0.2);
+  color:var(--text)
+}
+.faq-header-actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-left:auto
+}
 .section{
   padding:36px 0;
   border-top:1px solid rgba(0,0,0,0.04)
+}
+.faq-section h1{
+  margin:0;
+  color:var(--accent);
+  font-size:clamp(28px,5vw,40px);
+  letter-spacing:-0.02em
+}
+.faq-list{
+  display:grid;
+  gap:12px;
+  margin-top:28px
+}
+.faq-item{
+  overflow:hidden;
+  border-radius:var(--radius);
+  background:var(--panel);
+  box-shadow:0 6px 18px rgba(72,71,69,0.06)
+}
+.faq-item summary{
+  position:relative;
+  padding:18px 52px 18px 20px;
+  color:var(--accent);
+  font-weight:600;
+  cursor:pointer;
+  list-style:none
+}
+.faq-item summary::-webkit-details-marker{
+  display:none
+}
+.faq-item summary::after{
+  content:"+";
+  position:absolute;
+  top:50%;
+  right:20px;
+  transform:translateY(-50%);
+  font-size:1.5rem;
+  line-height:1
+}
+.faq-item[open] summary::after{
+  content:"−"
+}
+.faq-item summary:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:-3px
+}
+.faq-answer{
+  padding:0 20px 18px;
+  line-height:1.6
+}
+.faq-answer p{
+  margin:0 0 12px
+}
+.faq-answer p:last-child{
+  margin-bottom:0
+}
+.faq-answer ul{
+  padding-left:22px
 }
 .calendar-wrap{
   background:var(--panel);
@@ -182,6 +256,10 @@ a:hover{
 @media (max-width:720px){
   .logo{
     height:48px
+  }
+  .faq-header-actions{
+    flex:1 1 100%;
+    justify-content:space-between
   }
   .hero{
     padding:40px 0
